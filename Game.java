@@ -44,8 +44,8 @@ public class Game {
     }
 
     /**
-     * Starts the game: asks for the player's name, then shows the main menu
-     * until the player quits or the game ends.
+     * Starts the game in the console: asks for the player's name, then shows
+     * the main menu until the player quits or the game ends.
      */
     public void run() {
         System.out.println("=====================================");
@@ -56,6 +56,17 @@ public class Game {
             System.out.println("Name cannot be empty.");
             name = prompt("Enter your name: ");
         }
+        run(name);
+    }
+
+    /**
+     * Starts the game with a name that was already entered (for example, on
+     * the GUI start screen), then shows the main menu until the player quits
+     * or the game ends.
+     *
+     * @param name the player's name
+     */
+    public void run(String name) {
         player = new Player(name, world.getHomeRow(), world.getHomeCol());
         System.out.println("Welcome, " + name + "! You start at your home in the center of the world.");
 
