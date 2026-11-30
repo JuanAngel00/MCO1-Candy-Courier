@@ -39,7 +39,7 @@ public class QuitScreen extends JPanel {
      */
     public QuitScreen() {
         titleLabel = new JLabel("", SwingConstants.CENTER);
-        Theme.styleTitle(titleLabel);
+        styleTitle(titleLabel);
         messageLabel = new JLabel("", SwingConstants.CENTER);
         messageLabel.setFont(new Font("Monospaced", Font.PLAIN, 16));
 
@@ -49,18 +49,18 @@ public class QuitScreen extends JPanel {
             statLabels[i].setFont(new Font("Monospaced", Font.BOLD, 16));
         }
         savedLabel = new JLabel("", SwingConstants.CENTER);
-        Theme.styleSubtitle(savedLabel);
+        styleSubtitle(savedLabel);
 
         yesButton = new JButton("Yes, quit");
         noButton = new JButton("No, keep playing");
         menuButton = new JButton("Start Screen");
         exitButton = new JButton("Exit Game");
-        Theme.styleButton(yesButton, Theme.PINK);
-        Theme.styleButton(noButton, Theme.GRAY);
-        Theme.styleButton(menuButton, Theme.PINK);
-        Theme.styleButton(exitButton, Theme.GRAY);
+        styleButton(yesButton, new Color(196, 60, 120));
+        styleButton(noButton, new Color(150, 150, 150));
+        styleButton(menuButton, new Color(196, 60, 120));
+        styleButton(exitButton, new Color(150, 150, 150));
 
-        setBackground(Theme.BACKGROUND);
+        setBackground(new Color(255, 240, 246));
         setPreferredSize(new Dimension(600, 420));
         setLayout(null);
         add(titleLabel);
@@ -170,5 +170,40 @@ public class QuitScreen extends JPanel {
      */
     public JButton getExitButton() {
         return exitButton;
+    }
+
+    /**
+     * Gives a label the screen's title style.
+     *
+     * @param label the label to style
+     */
+    private void styleTitle(JLabel label) {
+        label.setFont(new Font("Monospaced", Font.BOLD, 28));
+        label.setForeground(new Color(196, 60, 120));
+    }
+
+    /**
+     * Gives a label the screen's subtitle style.
+     *
+     * @param label the label to style
+     */
+    private void styleSubtitle(JLabel label) {
+        label.setFont(new Font("Monospaced", Font.ITALIC, 14));
+        label.setForeground(new Color(110, 90, 130));
+    }
+
+    /**
+     * Gives a button the screen's flat, colored style.
+     *
+     * @param button the button to style
+     * @param color  the background color of the button
+     */
+    private void styleButton(JButton button, Color color) {
+        button.setFont(new Font("Monospaced", Font.BOLD, 15));
+        button.setBackground(color);
+        button.setForeground(Color.WHITE);
+        button.setFocusPainted(false);
+        button.setOpaque(true);
+        button.setBorderPainted(false);
     }
 }
