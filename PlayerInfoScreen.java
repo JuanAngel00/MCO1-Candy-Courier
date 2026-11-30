@@ -35,12 +35,12 @@ public class PlayerInfoScreen extends JPanel {
      * Builds the player info screen and positions all of its components.
      */
     public PlayerInfoScreen() {
-        setBackground(Theme.BACKGROUND);
+        setBackground(new Color(255, 240, 246));
         setPreferredSize(new Dimension(600, 420));
         setLayout(null);
 
         titleLabel = new JLabel("PLAYER INFO", SwingConstants.CENTER);
-        Theme.styleTitle(titleLabel);
+        styleTitle(titleLabel);
         add(titleLabel);
         titleLabel.setBounds(50, 15, 500, 45);
 
@@ -54,14 +54,14 @@ public class PlayerInfoScreen extends JPanel {
         xpBar = new JProgressBar(0, 100);
         xpBar.setStringPainted(true);
         xpBar.setFont(new Font("Monospaced", Font.BOLD, 12));
-        xpBar.setForeground(Theme.PINK);
+        xpBar.setForeground(new Color(196, 60, 120));
         xpBar.setBackground(Color.WHITE);
         add(xpBar);
         xpBar.setBounds(100, 222, 400, 20);
 
         JLabel perks = new JLabel("Unlocked by your rank");
         perks.setFont(new Font("Monospaced", Font.BOLD, 14));
-        perks.setForeground(Theme.PINK);
+        perks.setForeground(new Color(196, 60, 120));
         add(perks);
         perks.setBounds(100, 255, 400, 22);
 
@@ -71,7 +71,7 @@ public class PlayerInfoScreen extends JPanel {
         diagonalValue = addRow("Diagonal moves", 352);
 
         backButton = new JButton("Back");
-        Theme.styleButton(backButton, Theme.GRAY);
+        styleButton(backButton, new Color(150, 150, 150));
         add(backButton);
         backButton.setBounds(225, 380, 150, 32);
     }
@@ -88,7 +88,7 @@ public class PlayerInfoScreen extends JPanel {
         name.setFont(new Font("Monospaced", Font.BOLD, 15));
         JLabel value = new JLabel();
         value.setFont(new Font("Monospaced", Font.PLAIN, 15));
-        value.setForeground(Theme.MUTED);
+        value.setForeground(new Color(110, 90, 130));
         add(name);
         add(value);
         name.setBounds(100, y, 190, 22);
@@ -140,5 +140,30 @@ public class PlayerInfoScreen extends JPanel {
      */
     public JButton getBackButton() {
         return backButton;
+    }
+
+    /**
+     * Gives a label the screen's title style.
+     *
+     * @param label the label to style
+     */
+    private void styleTitle(JLabel label) {
+        label.setFont(new Font("Monospaced", Font.BOLD, 28));
+        label.setForeground(new Color(196, 60, 120));
+    }
+
+    /**
+     * Gives a button the screen's flat, colored style.
+     *
+     * @param button the button to style
+     * @param color  the background color of the button
+     */
+    private void styleButton(JButton button, Color color) {
+        button.setFont(new Font("Monospaced", Font.BOLD, 15));
+        button.setBackground(color);
+        button.setForeground(Color.WHITE);
+        button.setFocusPainted(false);
+        button.setOpaque(true);
+        button.setBorderPainted(false);
     }
 }
