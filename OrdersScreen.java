@@ -39,19 +39,19 @@ public class OrdersScreen extends JPanel {
         scrollPane = new JScrollPane(cardsPanel);
         backButton = new JButton("Back");
 
-        setBackground(Theme.BACKGROUND);
-        Theme.styleTitle(titleLabel);
-        Theme.styleSubtitle(summaryLabel);
+        setBackground(new Color(255, 240, 246));
+        styleTitle(titleLabel);
+        styleSubtitle(summaryLabel);
         summaryLabel.setFont(new Font("Monospaced", Font.BOLD, 13));
 
         cardsPanel.setLayout(new BoxLayout(cardsPanel, BoxLayout.Y_AXIS));
         cardsPanel.setBackground(Color.WHITE);
         cardsPanel.setBorder(new EmptyBorder(8, 8, 8, 8));
-        scrollPane.setBorder(new LineBorder(Theme.PINK));
+        scrollPane.setBorder(new LineBorder(new Color(196, 60, 120)));
         scrollPane.getVerticalScrollBar().setUnitIncrement(16);
         scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
 
-        Theme.styleButton(backButton, Theme.GRAY);
+        styleButton(backButton, new Color(150, 150, 150));
 
         setPreferredSize(new Dimension(600, 420));
         setLayout(null);
@@ -119,7 +119,7 @@ public class OrdersScreen extends JPanel {
      */
     private JPanel buildCard(String name, String location, int xp, boolean delivered,
                              ArrayList<String> items) {
-        Color accent = delivered ? Theme.GREEN : Theme.PINK;
+        Color accent = delivered ? new Color(60, 150, 90) : new Color(196, 60, 120);
 
         JLabel header = new JLabel(name + "  " + location);
         header.setFont(new Font("Monospaced", Font.BOLD, 14));
@@ -141,7 +141,7 @@ public class OrdersScreen extends JPanel {
         for (String item : items) {
             JLabel l = new JLabel("- " + item);
             l.setFont(new Font("Monospaced", Font.PLAIN, 13));
-            l.setForeground(delivered ? Theme.MUTED : Color.BLACK);
+            l.setForeground(delivered ? new Color(110, 90, 130) : Color.BLACK);
             body.add(l);
         }
 
@@ -161,5 +161,40 @@ public class OrdersScreen extends JPanel {
      */
     public JButton getBackButton() {
         return backButton;
+    }
+
+    /**
+     * Gives a label the screen's title style.
+     *
+     * @param label the label to style
+     */
+    private void styleTitle(JLabel label) {
+        label.setFont(new Font("Monospaced", Font.BOLD, 28));
+        label.setForeground(new Color(196, 60, 120));
+    }
+
+    /**
+     * Gives a label the screen's subtitle style.
+     *
+     * @param label the label to style
+     */
+    private void styleSubtitle(JLabel label) {
+        label.setFont(new Font("Monospaced", Font.ITALIC, 14));
+        label.setForeground(new Color(110, 90, 130));
+    }
+
+    /**
+     * Gives a button the screen's flat, colored style.
+     *
+     * @param button the button to style
+     * @param color  the background color of the button
+     */
+    private void styleButton(JButton button, Color color) {
+        button.setFont(new Font("Monospaced", Font.BOLD, 15));
+        button.setBackground(color);
+        button.setForeground(Color.WHITE);
+        button.setFocusPainted(false);
+        button.setOpaque(true);
+        button.setBorderPainted(false);
     }
 }
