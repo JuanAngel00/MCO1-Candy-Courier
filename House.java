@@ -7,16 +7,7 @@ import java.util.ArrayList;
  * The order is made up of one or more OrderItems. Once the order is delivered,
  * the house no longer triggers any event.
  */
-public class House {
-
-    /** The name of the house, e.g. "House A". */
-    private String name;
-
-    /** The row of the house in the full 15x15 world. */
-    private int row;
-
-    /** The column of the house in the full 15x15 world. */
-    private int col;
+public class House extends Location {
 
     /** The items in this house's order. */
     private ArrayList<OrderItem> items;
@@ -36,39 +27,10 @@ public class House {
      * @param xpReward the XP earned after delivering the order
      */
     public House(String name, int row, int col, int xpReward) {
-        this.name = name;
-        this.row = row;
-        this.col = col;
+        super(name, row, col);
         this.xpReward = xpReward;
         this.items = new ArrayList<OrderItem>();
         this.isDelivered = false;
-    }
-
-    /**
-     * Returns the name of the house.
-     *
-     * @return the house name
-     */
-    public String getName() {
-        return name;
-    }
-
-    /**
-     * Returns the row of the house in the full 15x15 world.
-     *
-     * @return the row
-     */
-    public int getRow() {
-        return row;
-    }
-
-    /**
-     * Returns the column of the house in the full 15x15 world.
-     *
-     * @return the column
-     */
-    public int getCol() {
-        return col;
     }
 
     /**
@@ -87,6 +49,15 @@ public class House {
      */
     public boolean isDelivered() {
         return isDelivered;
+    }
+
+    /**
+     * Returns the candies this house ordered.
+     *
+     * @return the order items
+     */
+    public ArrayList<OrderItem> getItems() {
+        return items;
     }
 
     /**
@@ -163,10 +134,21 @@ public class House {
      */
     public void displayOrder(int offset) {
         String status = isDelivered ? "DELIVERED" : "PENDING";
-        System.out.println(name + " at (" + (row - offset) + ", " + (col - offset) + ")  |  XP: "
+        System.out.println(getName() + " at (" + (getRow() - offset) + ", " + (getCol() - offset) + ")  |  XP: "
                 + xpReward + "  |  " + status);
         for (OrderItem item : items) {
             System.out.println("    - " + item);
         }
+    }
+
+    /**
+     * Returns the text shown on this house's tile: its letter, with "*"
+     * if its order has been delivered.
+     *
+     * @return the tile text
+     */
+    @Override
+    public String getTileText() {
+        return isDelivered ? getLabel() + "*" : getLabel();
     }
 }

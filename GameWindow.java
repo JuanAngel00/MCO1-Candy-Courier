@@ -17,6 +17,27 @@ public class GameWindow extends JFrame {
     /** Name of the leaderboard screen. */
     public static final String LEADERBOARD = "leaderboard";
 
+    /** Name of the main game screen (the world map). */
+    public static final String GAME = "game";
+
+    /** Name of the orders screen. */
+    public static final String ORDERS = "orders";
+
+    /** Name of the player info screen. */
+    public static final String PLAYER_INFO = "playerinfo";
+
+    /** Name of the search candies screen. */
+    public static final String SEARCH = "search";
+
+    /** Name of the quit screen. */
+    public static final String QUIT = "quit";
+
+    /** Name of the inventory screen. */
+    public static final String INVENTORY = "inventory";
+
+    /** Name of the factory screen. */
+    public static final String FACTORY = "factory";
+
     /** The layout that switches between screens. */
     private CardLayout cardLayout;
 

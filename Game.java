@@ -99,6 +99,185 @@ public class Game {
     }
 
     /**
+     * Starts a new game for the GUI: creates the player at home on day 1.
+     *
+     * @param name the player's name
+     */
+    public void startGame(String name) {
+        player = new Player(name, world.getHomeRow(), world.getHomeCol());
+    }
+
+    /**
+     * Moves the player one step, if the move is allowed.
+     *
+     * @param dRow the change in row (-1, 0 or 1)
+     * @param dCol the change in column (-1, 0 or 1)
+     * @return null if the player moved, or a message saying why the move is not allowed
+     */
+    public String movePlayer(int dRow, int dCol) {
+        boolean diagonal = dRow != 0 && dCol != 0;
+        if (diagonal && !player.canMoveDiagonally()) {
+            return "You can't move diagonally yet. It unlocks at 3-star rank.";
+        }
+        int newRow = player.getRow() + dRow;
+        int newCol = player.getCol() + dCol;
+        if (!world.isAccessible(newRow, newCol)) {
+            return "You can't move there. That is the border of the world.";
+        }
+        player.move(dRow, dCol);
+        return null;
+    }
+
+    /**
+     * Returns the factory the player is standing on.
+     *
+     * @return the factory, or null if the player is not on a factory
+     */
+    public Factory getFactoryHere() {
+        return world.getFactoryAt(player.getRow(), player.getCol());
+    }
+
+    /**
+     * Returns the house the player is standing on.
+     *
+     * @return the house, or null if the player is not on a house
+     */
+    public House getHouseHere() {
+        return world.getHouseAt(player.getRow(), player.getCol());
+    }
+
+    /**
+     * Checks whether the player is standing on home.
+     *
+     * @return true if the player is at home
+     */
+    public boolean isAtHome() {
+        return world.isHome(player.getRow(), player.getCol());
+    }
+
+    /**
+     * Picks up one candy from a factory's production grid.
+     *
+     * @param f the factory
+     * @param r the row of the slot
+     * @param c the column of the slot
+     * @return a message describing what happened
+     */
+    public String pickUpCandy(Factory f, int r, int c) {
+        if (player.getInventory().isFull()) {
+            return "You don't have enough space in your inventory. Discard some candies first.";
+        }
+        Candy candy = f.getCandyAt(r, c);
+        if (candy == null) {
+            return "That slot is empty.";
+        }
+        if (player.pickUpFrom(f, r, c)) {
+            return "You picked up " + candy + ".";
+        }
+        return "You could not pick up that candy.";
+    }
+
+    /**
+     * Delivers an order to a house, if the player has the candies for it.
+     * Applies any rank up earned from the delivery.
+     *
+     * @param h the house to deliver to
+     * @return a message describing what happened, including any rank up
+     */
+    public String deliverOrder(House h) {
+        if (h.isDelivered()) {
+            return h.getName() + " has already received its order.";
+        }
+        if (!h.canBeFilledBy(player.getInventory())) {
+            return "You do not have enough candy to make this delivery.";
+        }
+        int oldRank = player.getRank();
+        if (!player.deliverTo(h)) {
+            return "The delivery to " + h.getName() + " failed.";
+        }
+        String message = "Successfully delivered order to " + h.getName() + "! You earned "
+                + h.getXPReward() + " XP. (Total XP: " + player.getXP() + ")";
+        String rankUp = applyRankUp(oldRank);
+        if (!rankUp.isEmpty()) {
+            message = message + "\n\n" + rankUp;
+        }
+        return message;
+    }
+
+    /**
+     * Ends the day: every factory is restocked and the day number goes up.
+     */
+    public void endDay() {
+        world.refreshFactories();
+        day++;
+    }
+
+    /**
+     * Checks whether the game is complete: the player is 5-star and every
+     * house has received its order.
+     *
+     * @return true if the game is complete
+     */
+    public boolean isGameComplete() {
+        return player.getRank() >= 5 && world.allDelivered();
+    }
+
+    /**
+     * Applies everything unlocked by a rank up: a bigger world, bigger
+     * factory grids, more inventory space and diagonal movement. A factory
+     * that becomes reachable because of the rank up starts with a full grid,
+     * while factories that were already reachable keep their new slots
+     * empty until the next day.
+     *
+     * @param oldRank the player's rank before gaining XP
+     * @return a message describing what was unlocked, or "" if there was no rank up
+     */
+    private String applyRankUp(int oldRank) {
+        int newRank = player.getRank();
+        if (newRank <= oldRank) {
+            return "";
+        }
+        String message = "RANK UP! You are now a " + newRank + "-star courier!";
+        if (newRank < 5) {
+            ArrayList<Factory> before = world.getActiveFactories();
+            world.setSize(player.getWorldSize());
+            world.expandFactoryGrids(player.getGridSize());
+            for (Factory f : world.getActiveFactories()) {
+                if (!before.contains(f)) {
+                    f.refresh();
+                }
+            }
+            message = message + "\n- The world expanded to " + player.getWorldSize() + "x"
+                    + player.getWorldSize() + "."
+                    + "\n- Factory grids expanded to " + player.getGridSize() + "x"
+                    + player.getGridSize() + "."
+                    + "\n- You can now carry up to " + player.getMaxCandies() + " candies.";
+            if (newRank >= 3 && oldRank < 3) {
+                message = message + "\n- You can now move diagonally!";
+            }
+        }
+        return message;
+    }
+
+    /**
+     * Returns the world of this game.
+     *
+     * @return the world
+     */
+    public World getWorld() {
+        return world;
+    }
+
+    /**
+     * Returns the player of this game.
+     *
+     * @return the player, or null if the game has not started yet
+     */
+    public Player getPlayer() {
+        return player;
+    }
+
+    /**
      * Displays the main menu options.
      */
     private void showMainMenu() {
@@ -482,23 +661,10 @@ public class Game {
      * @param oldRank the player's rank before gaining XP
      */
     private void handleRankUp(int oldRank) {
-        int newRank = player.getRank();
-        if (newRank <= oldRank) {
-            return;
-        }
-        System.out.println();
-        System.out.println("*** RANK UP! You are now a " + newRank + "-star courier! ***");
-        if (newRank < 5) {
-            world.setSize(player.getWorldSize());
-            world.expandFactoryGrids(player.getGridSize());
-            System.out.println("- The world expanded to " + player.getWorldSize() + "x" + player.getWorldSize()
-                    + ". New houses and factories may have appeared at the edges.");
-            System.out.println("- Factory production grids expanded to " + player.getGridSize() + "x"
-                    + player.getGridSize() + ". New slots will be filled tomorrow.");
-            System.out.println("- You can now carry up to " + player.getMaxCandies() + " candies.");
-            if (newRank >= 3 && oldRank < 3) {
-                System.out.println("- You can now move diagonally!");
-            }
+        String message = applyRankUp(oldRank);
+        if (!message.isEmpty()) {
+            System.out.println();
+            System.out.println(message);
         }
     }
 

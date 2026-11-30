@@ -144,6 +144,21 @@ public class World {
     }
 
     /**
+     * Returns the accessible factory or house on a tile.
+     *
+     * @param row the row in the full 15x15 world
+     * @param col the column in the full 15x15 world
+     * @return the location, or null if there is no accessible location there
+     */
+    public Location getLocationAt(int row, int col) {
+        Location loc = getFactoryAt(row, col);
+        if (loc == null) {
+            loc = getHouseAt(row, col);
+        }
+        return loc;
+    }
+
+    /**
      * Returns the factories inside the accessible part of the world.
      *
      * @return the list of accessible factories

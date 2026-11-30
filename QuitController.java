@@ -53,6 +53,18 @@ public class QuitController implements ActionListener {
     }
 
     /**
+     * Ends the game: records the result on the leaderboard and shows the
+     * final stats. Used both when the player quits and when the game is
+     * complete.
+     */
+    public void finishGame() {
+        Player p = game.getPlayer();
+        boolean saved = leaderboard.record(p.getName(), p.getRank(), game.getDay(), p.getSteps());
+        view.showSummary(p.getName(), p.getRank(), p.getXP(), p.getSteps(), game.getDay(), saved);
+        window.showScreen(GameWindow.QUIT);
+    }
+
+    /**
      * Handles the quit screen's buttons.
      *
      * @param e the button click
@@ -61,9 +73,7 @@ public class QuitController implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         Object source = e.getSource();
         if (source == view.getYesButton()) {
-            Player p = game.getPlayer();
-            boolean saved = leaderboard.record(p.getName(), p.getRank(), game.getDay(), p.getSteps());
-            view.showSummary(p.getName(), p.getRank(), p.getXP(), p.getSteps(), game.getDay(), saved);
+            finishGame();
         } else if (source == view.getNoButton()) {
             window.showScreen(GameWindow.GAME);
         } else if (source == view.getMenuButton()) {

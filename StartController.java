@@ -19,18 +19,24 @@ public class StartController implements ActionListener {
     /** Shows the leaderboard when the Leaderboard button is clicked. */
     private LeaderboardController leaderboardController;
 
+    /** Starts a new game when the Start Game button is clicked. */
+    private GameController gameController;
+
     /**
      * Creates a controller for the given start screen.
      *
      * @param view                  the start screen
      * @param window                the game window
      * @param leaderboardController the controller that shows the leaderboard
+     * @param gameController        the controller that runs the game
      */
     public StartController(StartScreen view, GameWindow window,
-                           LeaderboardController leaderboardController) {
+                           LeaderboardController leaderboardController,
+                           GameController gameController) {
         this.view = view;
         this.window = window;
         this.leaderboardController = leaderboardController;
+        this.gameController = gameController;
     }
 
     /**
@@ -48,9 +54,8 @@ public class StartController implements ActionListener {
             if (name.isEmpty()) {
                 view.setFeedback("Please enter your name.");
             } else {
-                window.dispose();
-                Game game = new Game();
-                new Thread(() -> game.run(name)).start();
+                view.setFeedback("");
+                gameController.startNewGame(name);
             }
         } else if (source == view.getLeaderboardButton()) {
             view.setFeedback("");

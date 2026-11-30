@@ -10,16 +10,7 @@ import java.util.Random;
  * The grid grows with the player's rank; new slots stay empty until
  * the next refresh (the next day).
  */
-public class Factory {
-
-    /** The name of the factory, e.g. "Factory 1" or "Factory X". */
-    private String name;
-
-    /** The row of the factory in the full 15x15 world. */
-    private int row;
-
-    /** The column of the factory in the full 15x15 world. */
-    private int col;
+public class Factory extends Location {
 
     /** One sample candy for each kind of candy this factory can produce. */
     private ArrayList<Candy> products;
@@ -45,40 +36,11 @@ public class Factory {
      * @param gridSize the starting size of the production grid
      */
     public Factory(String name, int row, int col, int gridSize) {
-        this.name = name;
-        this.row = row;
-        this.col = col;
+        super(name, row, col);
         this.gridSize = gridSize;
         this.products = new ArrayList<Candy>();
         this.grid = new Candy[maxGridSize][maxGridSize];
         this.rand = new Random();
-    }
-
-    /**
-     * Returns the name of the factory.
-     *
-     * @return the factory name
-     */
-    public String getName() {
-        return name;
-    }
-
-    /**
-     * Returns the row of the factory in the full 15x15 world.
-     *
-     * @return the row
-     */
-    public int getRow() {
-        return row;
-    }
-
-    /**
-     * Returns the column of the factory in the full 15x15 world.
-     *
-     * @return the column
-     */
-    public int getCol() {
-        return col;
     }
 
     /**
@@ -197,7 +159,7 @@ public class Factory {
      * Displays the list of candies this factory produces, with their grid codes.
      */
     public void displayProducts() {
-        System.out.println(name + " produces:");
+        System.out.println(getName() + " produces:");
         for (Candy p : products) {
             System.out.printf("  %-7s = %s%n", p.getCode(), p);
         }
@@ -217,5 +179,15 @@ public class Factory {
             return new Candy(sample.getType(), sample.getFlavor());
         }
         return new Candy(sample.getType());
+    }
+
+    /**
+     * Returns the text shown on this factory's tile, e.g. "F1" or "FX".
+     *
+     * @return the tile text
+     */
+    @Override
+    public String getTileText() {
+        return "F" + getLabel();
     }
 }
