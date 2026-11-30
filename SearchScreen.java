@@ -15,8 +15,10 @@ public class SearchScreen extends JPanel {
     /** Screen title. */
     private JLabel titleLabel;
 
-    /** Labels beside the drop-downs. */
+    /** Label beside the candy type drop-down. */
     private JLabel typeLabel;
+
+    /** Label beside the flavor drop-down. */
     private JLabel flavorLabel;
 
     /** Drop-down of candy types. */
@@ -31,8 +33,10 @@ public class SearchScreen extends JPanel {
     /** Heading above the results, e.g. "Gummy (Ube) can be found in:". */
     private JLabel resultHeading;
 
-    /** Model and list that show the factories found. */
+    /** Holds the factories found by the search. */
     private DefaultListModel<String> resultModel;
+
+    /** Shows the factories found by the search. */
     private JList<String> resultList;
 
     /** Goes back to the game screen. */

@@ -20,12 +20,22 @@ public class GameController implements ActionListener {
     /** The game being played. */
     private Game game;
 
-    /** The controllers of the screens that can be opened from the game. */
+    /** The controller of the factory screen. */
     private FactoryController factoryController;
+
+    /** The controller of the inventory screen. */
     private InventoryController inventoryController;
+
+    /** The controller of the orders screen. */
     private OrdersController ordersController;
+
+    /** The controller of the search screen. */
     private SearchController searchController;
+
+    /** The controller of the player info screen. */
     private PlayerInfoController playerInfoController;
+
+    /** The controller of the quit screen. */
     private QuitController quitController;
 
     /**

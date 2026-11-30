@@ -13,16 +13,34 @@ public class PlayerInfoScreen extends JPanel {
     /** Screen title. */
     private JLabel titleLabel;
 
-    /** Value labels, in the order set by setInfo. */
+    /** Shows the player's name. */
     private JLabel nameValue;
+
+    /** Shows the player's rank. */
     private JLabel rankValue;
+
+    /** Shows the player's total XP. */
     private JLabel xpValue;
+
+    /** Shows the XP needed to reach the next rank. */
     private JLabel xpNextValue;
+
+    /** Shows the number of steps taken. */
     private JLabel stepsValue;
+
+    /** Shows the current day. */
     private JLabel dayValue;
+
+    /** Shows the current size of the world. */
     private JLabel worldValue;
+
+    /** Shows the current size of the factory grids. */
     private JLabel gridValue;
+
+    /** Shows the inventory capacity. */
     private JLabel capacityValue;
+
+    /** Shows whether diagonal movement is unlocked. */
     private JLabel diagonalValue;
 
     /** Bar showing progress toward the next star rank. */

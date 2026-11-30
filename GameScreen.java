@@ -30,11 +30,19 @@ public class GameScreen extends JPanel {
     /** Movement buttons, arranged like a keypad (row, column). */
     private JButton[][] moveButtons;
 
-    /** Buttons that open the other screens. */
+    /** Opens the inventory screen. */
     private JButton inventoryButton;
+
+    /** Opens the orders screen. */
     private JButton ordersButton;
+
+    /** Opens the search screen. */
     private JButton searchButton;
+
+    /** Opens the player info screen. */
     private JButton playerInfoButton;
+
+    /** Opens the quit screen. */
     private JButton quitButton;
 
     /** Shows messages to the player. */

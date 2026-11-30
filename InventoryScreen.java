@@ -19,8 +19,10 @@ public class InventoryScreen extends JPanel {
     /** Shows how many slots are used, e.g. "3 of 10 slots used". */
     private JLabel summaryLabel;
 
-    /** Model and list that show the candies being carried. */
+    /** Holds the candies shown in the inventory list. */
     private DefaultListModel<String> candyModel;
+
+    /** Shows the candies being carried; several can be selected at once. */
     private JList<String> candyList;
 
     /** Short instructions above the list. */
