@@ -46,7 +46,7 @@ public class SearchScreen extends JPanel {
      */
     public SearchScreen(String[] types, String[] flavors) {
         titleLabel = new JLabel("SEARCH CANDIES", SwingConstants.CENTER);
-        Theme.styleTitle(titleLabel);
+        styleTitle(titleLabel);
 
         typeLabel = new JLabel("Candy type:");
         flavorLabel = new JLabel("Flavor:");
@@ -62,11 +62,11 @@ public class SearchScreen extends JPanel {
         flavorBox.setFont(new Font("Monospaced", Font.PLAIN, 14));
 
         searchButton = new JButton("Search");
-        Theme.styleButton(searchButton, Theme.PINK);
+        styleButton(searchButton, new Color(196, 60, 120));
 
         resultHeading = new JLabel(" ");
         resultHeading.setFont(new Font("Monospaced", Font.BOLD, 14));
-        resultHeading.setForeground(Theme.MUTED);
+        resultHeading.setForeground(new Color(110, 90, 130));
 
         resultModel = new DefaultListModel<String>();
         resultList = new JList<String>(resultModel);
@@ -78,12 +78,12 @@ public class SearchScreen extends JPanel {
             }
         });
         JScrollPane scroll = new JScrollPane(resultList);
-        scroll.setBorder(new LineBorder(Theme.PINK));
+        scroll.setBorder(new LineBorder(new Color(196, 60, 120)));
 
         backButton = new JButton("Back");
-        Theme.styleButton(backButton, Theme.GRAY);
+        styleButton(backButton, new Color(150, 150, 150));
 
-        setBackground(Theme.BACKGROUND);
+        setBackground(new Color(255, 240, 246));
         setPreferredSize(new Dimension(600, 420));
         setLayout(null);
         add(titleLabel);
@@ -187,5 +187,30 @@ public class SearchScreen extends JPanel {
         for (String line : lines) {
             resultModel.addElement("  " + line);
         }
+    }
+
+    /**
+     * Gives a label the screen's title style.
+     *
+     * @param label the label to style
+     */
+    private void styleTitle(JLabel label) {
+        label.setFont(new Font("Monospaced", Font.BOLD, 28));
+        label.setForeground(new Color(196, 60, 120));
+    }
+
+    /**
+     * Gives a button the screen's flat, colored style.
+     *
+     * @param button the button to style
+     * @param color  the background color of the button
+     */
+    private void styleButton(JButton button, Color color) {
+        button.setFont(new Font("Monospaced", Font.BOLD, 15));
+        button.setBackground(color);
+        button.setForeground(Color.WHITE);
+        button.setFocusPainted(false);
+        button.setOpaque(true);
+        button.setBorderPainted(false);
     }
 }
